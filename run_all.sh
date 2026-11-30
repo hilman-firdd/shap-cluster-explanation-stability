@@ -10,11 +10,14 @@ set -euo pipefail
 python select_k.py data/d1a.csv --id-col province --log1p
 python select_k.py data/d1b.csv --id-col id --log1p
 python select_k.py wine
+python make_synthetic.py            # B1 synthetic control -> data/synthetic.csv
+python select_k.py data/synthetic.csv --id-col id
 
 # 2. experiments: OFAT (RQ1, RQ3) + 180-run factorial (RQ2) + aggregation curve
 python -u shap_cluster_multiplicity.py --data data/d1a.csv --id-col province --log1p --k 2 --reps 30 --mode both
 python -u shap_cluster_multiplicity.py --data data/d1b.csv --id-col id --log1p --k 2 --reps 30 --mode both
 python -u shap_cluster_multiplicity.py --data wine --k 3 --reps 30 --mode both
+python -u shap_cluster_multiplicity.py --data data/synthetic.csv --id-col id --k 3 --reps 30 --mode both
 # robustness: 10 k-means restarts per clustering seed (D1a)
 python -u shap_cluster_multiplicity.py --data data/d1a.csv --id-col province --log1p --k 2 --mode factorial --n-init 10 --tag _ninit10
 
@@ -22,10 +25,11 @@ python -u shap_cluster_multiplicity.py --data data/d1a.csv --id-col province --l
 python rq4_imm.py data/d1a.csv 2 --id-col province --log1p
 python rq4_imm.py data/d1a.csv 2 --id-col province --log1p --tag _ninit10
 python rq4_imm.py wine 3
+python rq4_imm.py data/synthetic.csv 3 --id-col id
 
 # 4. collect reported numbers and draw figures
 python compute_results.py
-python make_figures_all.py d1a d1b wine
+python make_figures_all.py d1a d1b synthetic wine
 
 # 5. (optional) rebuild the manuscript .docx (needs Node.js and `npm install docx`)
 # node manuscript/build_manuscript.js out   # also writes blocks.json (semantic content)

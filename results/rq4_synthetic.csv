@@ -1,0 +1,7 @@
+dataset,cluster,scope,n_runs,imm_path_features,shap_top_k,jaccard_topk_vs_path,path_features_in_shap_top3,shap_top3,single_run_jaccard_median,single_run_jaccard_p05,price_of_explainability,tree_ref_agreement
+synthetic,0,all factorial runs,180,x1; x5,x5; x1,1.0,1.0,x5; x1; x0,,,1.0,1.0
+synthetic,0,runs reproducing the reference partition (ARI >= 0.9),180,x1; x5,x5; x1,1.0,1.0,x5; x1; x0,1.0,0.3333333333333333,1.0,1.0
+synthetic,1,all factorial runs,180,x1,x1,1.0,1.0,x1; x0; x2,,,1.0,1.0
+synthetic,1,runs reproducing the reference partition (ARI >= 0.9),180,x1,x1,1.0,1.0,x1; x0; x2,1.0,1.0,1.0,1.0
+synthetic,2,all factorial runs,180,x1; x5,x5; x0,0.3333333333333333,1.0,x5; x0; x1,,,1.0,1.0
+synthetic,2,runs reproducing the reference partition (ARI >= 0.9),180,x1; x5,x5; x0,0.3333333333333333,1.0,x5; x0; x1,0.3333333333333333,0.3333333333333333,1.0,1.0

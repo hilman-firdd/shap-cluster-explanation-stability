@@ -8,7 +8,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import shap_cluster_multiplicity as m
 
-DS = {"d1a": ("data/d1a.csv", "province", True, 2), "d1b": ("data/d1b.csv", "id", True, 2), "wine": ("wine", None, False, 3)}
+DS = {"d1a": ("data/d1a.csv", "province", True, 2), "d1b": ("data/d1b.csv", "id", True, 2), "synthetic": ("data/synthetic.csv", "id", False, 3), "wine": ("wine", None, False, 3)}
 R = {}
 
 
@@ -68,7 +68,7 @@ R["d1a_ninit10"] = {"effects": eff10[["metric", "term", "coef", "ci_low", "ci_hi
 
 # RQ4 (partition-matched runs): d1a uses the n_init = 10 runs, wine the standard runs
 rq4 = {}
-for nm in ["d1a_ninit10", "wine"]:
+for nm in ["d1a_ninit10", "synthetic", "wine"]:
     r = pd.read_csv(f"runs_importance_{nm}.csv"); q = pd.read_csv(f"rq4_{nm}.csv")
     feats = [c for c in r.columns if c not in ["run", "cfg", "surrogate", "cluster_seed", "fidelity", "ari_to_ref", "cluster"]]
     r = r[r.ari_to_ref >= 0.9]

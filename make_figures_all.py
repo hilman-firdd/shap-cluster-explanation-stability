@@ -1,5 +1,5 @@
 """Manuscript figures across datasets (ADCAIJ: 300 dpi TIFF, Arial-metric font, one y-axis per panel).
-Usage: python make_figures_all.py d1a d1b wine
+Usage: python make_figures_all.py d1a d1b synthetic wine
 Fig1: Kendall's tau between runs per factor, one panel per dataset (OFAT).
 Fig2: aggregation curve (median tau between disjoint consensus rankings vs n), one line per dataset.
 Fig3: cosine vs Kendall's tau for all OFAT pairs, one panel per dataset.
@@ -13,12 +13,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 names = sys.argv[1:]
-TITLE = {"d1a": "D1a: provinces (n = 33)", "d1b": "D1b: province-years (n = 693)", "wine": "B2: Wine (n = 178)"}
+TITLE = {"d1a": "D1a: provinces (n = 33)", "d1b": "D1b: province-years (n = 693)", "synthetic": "B1: synthetic (n = 300)", "wine": "B2: Wine (n = 178)"}
 plt.rcParams.update({"font.family": ["Arial", "Liberation Sans"], "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.edgecolor": "#555555", "axes.linewidth": 0.8})
 MUTED, ACCENT, GRID = "#8a8a8a", "#2a6fb0", "#e3e3e3"
-LINE = {"d1a": "#2a6fb0", "d1b": "#c4622d", "wine": "#5b5b5b"}
-MARK = {"d1a": "o", "d1b": "s", "wine": "^"}
+LINE = {"d1a": "#2a6fb0", "d1b": "#c4622d", "synthetic": "#4a9e6b", "wine": "#5b5b5b"}
+MARK = {"d1a": "o", "d1b": "s", "synthetic": "D", "wine": "^"}
 LABELS = {"F1_cluster_seed": "Clust.\nseed", "F2_surrogate": "Surr.\nclass", "F3_surrogate_seed": "Surr.\nseed",
           "F4_estimator": "SHAP\nestim.", "F5_background": "Back-\nground", "REF_surrogate_free": "No\nsurr."}
 
